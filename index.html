@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRISMA TECH — Future Beyond Light</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;700;900&family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          lavender: {
+            50:  '#f6f4ff',
+            100: '#ece7ff',
+            200: '#d9cfff',
+            300: '#bcaaff',
+            400: '#9c83ff',
+            500: '#7e63f5',
+          },
+          mist: {
+            50:  '#f3f8ff',
+            100: '#e6f0ff',
+            200: '#cfe1ff',
+            300: '#b1cfff',
+            400: '#8bb6ff',
+          },
+        },
+        fontFamily: {
+          sans:    ['Inter', 'Noto Sans JP', 'sans-serif'],
+          display: ['Orbitron', 'Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background: #f7f6ff;
+    color: #1a1a2e;
+    font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== Holographic effect ===== */
+  .holo-text {
+    background: linear-gradient(
+      120deg,
+      #b1cfff 0%,
+      #d9cfff 20%,
+      #ffd6f5 40%,
+      #c9f1ff 55%,
+      #bcaaff 75%,
+      #b8ffe3 90%,
+      #d9cfff 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: holoShift 8s ease-in-out infinite;
+  }
+  @keyframes holoShift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+  }
+
+  .holo-bg {
+    background: linear-gradient(
+      135deg,
+      #e6f0ff 0%,
+      #ecdcff 25%,
+      #ffe5f6 50%,
+      #d4f4ff 75%,
+      #e0d4ff 100%
+    );
+    background-size: 400% 400%;
+    animation: holoShift 12s ease-in-out infinite;
+  }
+
+  .holo-border {
+    position: relative;
+    background: white;
+  }
+  .holo-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+      #b1cfff, #d9cfff, #ffc9ef, #c9f1ff, #bcaaff);
+    background-size: 300% 300%;
+    animation: holoShift 6s ease-in-out infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ===== Iridescent button ===== */
+  .btn-holo {
+    position: relative;
+    background: linear-gradient(135deg, #bcaaff 0%, #b1cfff 50%, #d4f4ff 100%);
+    background-size: 200% 200%;
+    color: #1a1a2e;
+    transition: all .4s ease;
+    overflow: hidden;
+  }
+  .btn-holo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg,
+      transparent 30%,
+      rgba(255,255,255,.55) 50%,
+      transparent 70%);
+    transform: translateX(-100%);
+    transition: transform .8s ease;
+  }
+  .btn-holo:hover { background-position: 100% 100%; box-shadow: 0 12px 40px -10px rgba(156,131,255,.55); transform: translateY(-2px); }
+  .btn-holo:hover::after { transform: translateX(100%); }
+
+  /* ===== Grid background ===== */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(156,131,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(156,131,255,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ===== Floating orb ===== */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: .55;
+    animation: float 14s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33%      { transform: translate(40px,-30px) scale(1.1); }
+    66%      { transform: translate(-30px,40px) scale(.95); }
+  }
+
+  /* ===== Scanline / glitch detail ===== */
+  .scanline {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 3px,
+      rgba(156,131,255,.05) 3px,
+      rgba(156,131,255,.05) 4px
+    );
+  }
+
+  /* ===== Marquee ===== */
+  .marquee-track {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ===== Reveal ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== Card hover ===== */
+  .card-tilt { transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+  .card-tilt:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 80px -20px rgba(156,131,255,.35);
+  }
+
+  /* ===== Barcode (deco) ===== */
+  .barcode {
+    background-image: repeating-linear-gradient(90deg,
+      #1a1a2e 0, #1a1a2e 1px, transparent 1px, transparent 3px,
+      #1a1a2e 3px, #1a1a2e 5px, transparent 5px, transparent 6px,
+      #1a1a2e 6px, #1a1a2e 7px, transparent 7px, transparent 10px);
+  }
+
+  /* ===== Noise overlay ===== */
+  .noise::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .035;
+    z-index: 100;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== Marker tags ===== */
+  .tag-line::before { content:'■'; color:#1a1a2e; margin-right:.4rem; font-size:.65em; }
+</style>
+</head>
+<body class="noise antialiased">
+
+<!-- ============== NAV ============== -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-xl bg-white/60 border-b border-white/40">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5 group">
+      <span class="relative w-8 h-8 rounded-lg holo-bg flex items-center justify-center shadow-[0_4px_20px_-4px_rgba(156,131,255,.6)]">
+        <svg viewBox="0 0 24 24" class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M3 12L12 3l9 9-9 9z" stroke-linejoin="round"/>
+          <path d="M12 3v18M3 12h18" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="font-display font-black text-lg tracking-widest text-slate-900">PRISMA</span>
+      <span class="text-xs font-mono text-lavender-400 tracking-[0.3em] -ml-1 hidden sm:inline">/TECH</span>
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-slate-700">
+      <a href="#service" class="hover:text-lavender-500 transition">Service</a>
+      <a href="#works" class="hover:text-lavender-500 transition">Works</a>
+      <a href="#tech" class="hover:text-lavender-500 transition">Technology</a>
+      <a href="#company" class="hover:text-lavender-500 transition">Company</a>
+      <a href="#contact" class="hover:text-lavender-500 transition">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn-holo rounded-full px-5 py-2 text-xs font-bold tracking-[0.2em] hidden md:inline-flex items-center gap-2">
+      GET STARTED
+      <span class="w-1 h-1 rounded-full bg-slate-900"></span>
+    </a>
+  </div>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="relative min-h-screen pt-16 overflow-hidden grid-bg">
+
+  <!-- Orbs -->
+  <div class="orb w-[420px] h-[420px] bg-lavender-300 top-[-80px] left-[-100px]"></div>
+  <div class="orb w-[520px] h-[520px] bg-mist-200 top-[20%] right-[-160px]" style="animation-delay:-4s"></div>
+  <div class="orb w-[360px] h-[360px] bg-pink-200 bottom-[-100px] left-[30%]" style="animation-delay:-8s"></div>
+
+  <!-- Side rail (left) -->
+  <div class="hidden md:block absolute left-6 top-1/2 -translate-y-1/2 z-10">
+    <div class="flex flex-col items-center gap-4 text-[10px] font-mono tracking-[0.3em] text-slate-500 [writing-mode:vertical-rl] rotate-180">
+      <span>06.07</span>
+      <span class="block w-px h-8 bg-slate-300"></span>
+      <span>2026.05</span>
+      <span class="block w-px h-8 bg-slate-300"></span>
+      <span>PRISMA / TECH</span>
+    </div>
+  </div>
+
+  <!-- Side rail (right) -->
+  <div class="hidden md:block absolute right-6 top-32 z-10 text-right">
+    <div class="font-display text-[10px] tracking-[0.4em] text-slate-400 [writing-mode:vertical-rl]">
+      ITERATE · DESIGN · DEPLOY · REPEAT
+    </div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-6 lg:px-20 pt-20 lg:pt-28 pb-32">
+    <!-- Top label -->
+    <div class="flex items-center gap-3 mb-8 reveal">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/70 backdrop-blur border border-lavender-200 text-[10px] font-mono tracking-[0.25em] text-slate-700">
+        <span class="w-1.5 h-1.5 rounded-full bg-lavender-400 animate-pulse"></span>
+        ISSUE 002 — FUTURE BEYOND LIGHT
+      </span>
+      <span class="hidden sm:block h-px flex-1 max-w-[200px] bg-gradient-to-r from-lavender-300 to-transparent"></span>
+    </div>
+
+    <!-- Main Headline -->
+    <h1 class="font-display font-black leading-[0.95] tracking-tight reveal">
+      <span class="block text-[14vw] lg:text-[9.5rem] holo-text">PRISMA</span>
+      <span class="block text-[8vw] lg:text-[5.5rem] text-slate-900 -mt-2">
+        beyond <span class="italic font-light text-lavender-400">/</span> light.
+      </span>
+    </h1>
+
+    <!-- Sub -->
+    <div class="mt-10 grid lg:grid-cols-12 gap-8 items-end reveal">
+      <p class="lg:col-span-6 text-base lg:text-lg text-slate-600 leading-relaxed max-w-xl">
+        私たちは光のスペクトルのように、テクノロジーで未来を屈折させる。<br>
+        AI・クラウド・XR を融合し、企業の輪郭を再描画する次世代 IT スタジオ。
+      </p>
+
+      <div class="lg:col-span-3 lg:col-start-8">
+        <div class="text-[10px] font-mono tracking-[0.3em] text-slate-400 mb-2">// CAPABILITIES</div>
+        <ul class="text-sm space-y-1 text-slate-700 font-medium">
+          <li class="tag-line">AI / LLM Engineering</li>
+          <li class="tag-line">Cloud Native Architecture</li>
+          <li class="tag-line">Brand × Product Design</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <a href="#service" class="btn-holo rounded-2xl px-6 py-4 text-sm font-bold tracking-[0.18em] text-center">
+          EXPLORE THE STACK →
+        </a>
+        <a href="#contact" class="rounded-2xl px-6 py-4 text-sm font-bold tracking-[0.18em] text-center bg-white border border-slate-200 text-slate-900 hover:border-lavender-300 transition">
+          CONTACT US
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <div class="holo-border rounded-2xl p-5">
+        <div class="font-display text-3xl lg:text-4xl font-black holo-text">128+</div>
+        <div class="text-xs font-mono tracking-[0.2em] text-slate-500 mt-2">PROJECTS SHIPPED</div>
+      </div>
+      <div class="holo-border rounded-2xl p-5">
+        <div class="font-display text-3xl lg:text-4xl font-black holo-text">99.9<span class="text-lg">%</span></div>
+        <div class="text-xs font-mono tracking-[0.2em] text-slate-500 mt-2">SLA UPTIME</div>
+      </div>
+      <div class="holo-border rounded-2xl p-5">
+        <div class="font-display text-3xl lg:text-4xl font-black holo-text">42</div>
+        <div class="text-xs font-mono tracking-[0.2em] text-slate-500 mt-2">ENGINEERS</div>
+      </div>
+      <div class="holo-border rounded-2xl p-5">
+        <div class="font-display text-3xl lg:text-4xl font-black holo-text">07</div>
+        <div class="text-xs font-mono tracking-[0.2em] text-slate-500 mt-2">CONTINENTS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom marquee -->
+  <div class="absolute bottom-0 inset-x-0 border-t border-lavender-100 bg-white/40 backdrop-blur overflow-hidden">
+    <div class="flex marquee-track py-3 whitespace-nowrap font-display text-xs tracking-[0.4em] text-slate-500">
+      <div class="flex items-center gap-10 px-10">
+        <span>★ DESIGN ENGINEERING</span><span>★ AI INFRASTRUCTURE</span><span>★ CLOUD NATIVE</span>
+        <span>★ XR / SPATIAL UI</span><span>★ DATA PLATFORM</span><span>★ SECURITY OPS</span>
+        <span>★ DESIGN ENGINEERING</span><span>★ AI INFRASTRUCTURE</span><span>★ CLOUD NATIVE</span>
+        <span>★ XR / SPATIAL UI</span><span>★ DATA PLATFORM</span><span>★ SECURITY OPS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SERVICE ============== -->
+<section id="service" class="relative py-32 px-6 lg:px-10 overflow-hidden">
+  <div class="orb w-[400px] h-[400px] bg-mist-200 top-1/4 right-[-100px]" style="animation-delay:-2s"></div>
+
+  <div class="max-w-7xl mx-auto relative">
+    <div class="flex items-end justify-between mb-16 reveal">
+      <div>
+        <div class="text-[10px] font-mono tracking-[0.4em] text-lavender-400 mb-3">// 01 — SERVICE</div>
+        <h2 class="font-display font-black text-5xl lg:text-7xl tracking-tight text-slate-900">
+          We <span class="holo-text">refract</span><br>your business.
+        </h2>
+      </div>
+      <a href="#" class="hidden md:flex items-center gap-2 text-xs font-mono tracking-[0.3em] text-slate-500 hover:text-lavender-500 transition">
+        ALL SERVICES <span>→</span>
+      </a>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+      <!-- card -->
+      <article class="card-tilt holo-border rounded-3xl p-8 relative">
+        <div class="absolute top-6 right-6 font-mono text-[10px] tracking-[0.2em] text-slate-400">/ 001</div>
+        <div class="w-12 h-12 rounded-xl holo-bg mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 10v6M4.22 4.22l4.24 4.24m7.08 7.08l4.24 4.24M1 12h6m10 0h6M4.22 19.78l4.24-4.24m7.08-7.08l4.24-4.24"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">AI Engineering</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          LLM 基盤・RAG・エージェント設計まで。プロダクトに知性を実装する。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">LLM</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-mist-50 text-mist-400">RAG</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">AGENTS</span>
+        </div>
+      </article>
+
+      <article class="card-tilt holo-border rounded-3xl p-8 relative">
+        <div class="absolute top-6 right-6 font-mono text-[10px] tracking-[0.2em] text-slate-400">/ 002</div>
+        <div class="w-12 h-12 rounded-xl holo-bg mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">Cloud Native</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          Kubernetes・サーバレス・IaC。スケールと信頼性を同時に手にする。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">K8S</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-mist-50 text-mist-400">AWS</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">TERRAFORM</span>
+        </div>
+      </article>
+
+      <article class="card-tilt holo-border rounded-3xl p-8 relative">
+        <div class="absolute top-6 right-6 font-mono text-[10px] tracking-[0.2em] text-slate-400">/ 003</div>
+        <div class="w-12 h-12 rounded-xl holo-bg mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">Product Design</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          リサーチからインターフェースまで一気通貫。光のように美しく、機能する。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">UI/UX</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-mist-50 text-mist-400">RESEARCH</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">SYSTEMS</span>
+        </div>
+      </article>
+
+      <article class="card-tilt holo-border rounded-3xl p-8 relative">
+        <div class="absolute top-6 right-6 font-mono text-[10px] tracking-[0.2em] text-slate-400">/ 004</div>
+        <div class="w-12 h-12 rounded-xl holo-bg mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">XR / Spatial</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          WebXR・AR・空間 UI。次元を超えて顧客体験を再定義する。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">WEBXR</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-mist-50 text-mist-400">AR</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">3D</span>
+        </div>
+      </article>
+
+      <article class="card-tilt holo-border rounded-3xl p-8 relative">
+        <div class="absolute top-6 right-6 font-mono text-[10px] tracking-[0.2em] text-slate-400">/ 005</div>
+        <div class="w-12 h-12 rounded-xl holo-bg mb-6 flex items-center justify-center">
+          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-5"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">Data Platform</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          データレイクから可視化まで。意思決定にスピードと根拠を。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">LAKE</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-mist-50 text-mist-400">ETL</span>
+          <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-lavender-50 text-lavender-500">BI</span>
+        </div>
+      </article>
+
+      <article class="card-tilt rounded-3xl p-8 relative holo-bg overflow-hidden">
+        <div class="absolute inset-0 scanline"></div>
+        <div class="relative z-10">
+          <div class="absolute top-0 right-0 font-mono text-[10px] tracking-[0.2em] text-white/70">/ 006</div>
+          <div class="w-12 h-12 rounded-xl bg-white/40 backdrop-blur mb-6 flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-2xl mb-3 text-slate-900">Security Ops</h3>
+          <p class="text-sm text-slate-700 leading-relaxed mb-6">
+            ゼロトラスト前提の堅牢な設計。安心は速度の源泉である。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-white/50 text-slate-900">ZERO-TRUST</span>
+            <span class="text-[10px] font-mono px-2 py-1 rounded-md bg-white/50 text-slate-900">SOC2</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TECHNOLOGY (BIG LINES) ============== -->
+<section id="tech" class="relative py-32 overflow-hidden">
+  <div class="orb w-[500px] h-[500px] bg-lavender-200 -top-40 left-1/2 -translate-x-1/2"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+    <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal">
+        <div class="text-[10px] font-mono tracking-[0.4em] text-lavender-400 mb-3">// 02 — TECHNOLOGY</div>
+        <h2 class="font-display font-black text-5xl lg:text-6xl leading-[1.05] text-slate-900 mb-6">
+          The <span class="holo-text">spectrum</span><br>of our stack.
+        </h2>
+        <p class="text-slate-600 leading-relaxed mb-8">
+          私たちは流行を追わない。原理を理解し、適切な技術だけを選び抜く。<br>
+          すべてのレイヤーで一貫した品質と保守性を担保する。
+        </p>
+        <div class="grid grid-cols-2 gap-4 max-w-md">
+          <div class="border-l-2 border-lavender-300 pl-3">
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest">FRONTEND</div>
+            <div class="font-display font-bold text-slate-900">Next · Svelte · Three</div>
+          </div>
+          <div class="border-l-2 border-mist-300 pl-3">
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest">BACKEND</div>
+            <div class="font-display font-bold text-slate-900">Go · Rust · Bun</div>
+          </div>
+          <div class="border-l-2 border-pink-300 pl-3">
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest">DATA</div>
+            <div class="font-display font-bold text-slate-900">Snowflake · DuckDB</div>
+          </div>
+          <div class="border-l-2 border-lavender-300 pl-3">
+            <div class="text-[10px] font-mono text-slate-400 tracking-widest">AI</div>
+            <div class="font-display font-bold text-slate-900">Claude · Local-LLM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 reveal">
+        <div class="relative holo-border rounded-3xl p-2 bg-white shadow-[0_40px_120px_-40px_rgba(156,131,255,.45)]">
+          <div class="rounded-2xl holo-bg p-8 lg:p-10 min-h-[440px] relative overflow-hidden">
+            <div class="absolute inset-0 scanline"></div>
+
+            <!-- Mock terminal -->
+            <div class="relative z-10 font-mono text-xs lg:text-sm text-slate-900">
+              <div class="flex items-center gap-2 mb-4 opacity-70">
+                <span class="w-2.5 h-2.5 rounded-full bg-pink-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-lavender-300"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-mist-300"></span>
+                <span class="ml-auto text-[10px] tracking-widest">prisma@core ~ %</span>
+              </div>
+              <div class="space-y-1.5 leading-relaxed">
+                <p><span class="text-lavender-500">$</span> prisma deploy --env production</p>
+                <p class="opacity-60">→ analyzing dependency graph...</p>
+                <p class="opacity-60">→ refracting build artifacts ✦</p>
+                <p class="opacity-60">→ provisioning edge runtime in 42 regions</p>
+                <p class="text-mist-400">✓ build succeeded · 1.42s</p>
+                <p class="text-mist-400">✓ tests passed · 387/387</p>
+                <p class="text-mist-400">✓ security scan · 0 critical</p>
+                <p class="opacity-60">→ deploying to prismacdn-edge ...</p>
+                <p class="font-bold">✦ released as v2.0.26 — beyond light.</p>
+                <p><span class="text-lavender-500">$</span> <span class="inline-block w-2 h-4 bg-slate-900 align-middle animate-pulse"></span></p>
+              </div>
+            </div>
+
+            <!-- Decorative crosses -->
+            <div class="absolute bottom-6 right-6 grid grid-cols-3 gap-2 text-slate-900/40">
+              <span>+</span><span>+</span><span>+</span>
+              <span>+</span><span>+</span><span>+</span>
+              <span>+</span><span>+</span><span>+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WORKS ============== -->
+<section id="works" class="relative py-32 px-6 lg:px-10 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-end justify-between mb-16 reveal">
+      <div>
+        <div class="text-[10px] font-mono tracking-[0.4em] text-lavender-400 mb-3">// 03 — WORKS</div>
+        <h2 class="font-display font-black text-5xl lg:text-7xl tracking-tight text-slate-900">
+          Selected <span class="holo-text">case studies</span>.
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6 reveal">
+      <a href="#" class="group card-tilt rounded-3xl overflow-hidden relative aspect-[4/3] holo-bg">
+        <div class="absolute inset-0 scanline"></div>
+        <div class="absolute top-6 left-6 text-[10px] font-mono tracking-[0.3em] text-slate-900/80">CASE / 2026</div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <div class="text-xs font-mono text-slate-900/70 mb-1">FINTECH</div>
+          <h3 class="font-display text-3xl lg:text-4xl font-black text-slate-900 group-hover:translate-x-2 transition">Neo Bank UI</h3>
+          <p class="text-sm text-slate-800/80 mt-2 max-w-md">国内発の次世代モバイルバンクのフルリブランディング。</p>
+        </div>
+      </a>
+
+      <a href="#" class="group card-tilt rounded-3xl overflow-hidden relative aspect-[4/3] bg-gradient-to-br from-slate-900 to-lavender-500 text-white">
+        <div class="absolute inset-0 scanline opacity-30"></div>
+        <div class="absolute top-6 left-6 text-[10px] font-mono tracking-[0.3em] text-white/60">CASE / 2026</div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <div class="text-xs font-mono text-white/60 mb-1">AI · SaaS</div>
+          <h3 class="font-display text-3xl lg:text-4xl font-black group-hover:translate-x-2 transition">Lumen Console</h3>
+          <p class="text-sm text-white/70 mt-2 max-w-md">AI オペレーションを統合する次世代ダッシュボード。</p>
+        </div>
+      </a>
+
+      <a href="#" class="group card-tilt rounded-3xl overflow-hidden relative aspect-[4/3] bg-white border border-lavender-100">
+        <div class="absolute top-6 left-6 text-[10px] font-mono tracking-[0.3em] text-slate-400">CASE / 2025</div>
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="font-display text-7xl lg:text-9xl font-black holo-text">A.07</div>
+        </div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <div class="text-xs font-mono text-slate-400 mb-1">RETAIL · XR</div>
+          <h3 class="font-display text-3xl lg:text-4xl font-black text-slate-900 group-hover:translate-x-2 transition">Spatial Store</h3>
+          <p class="text-sm text-slate-500 mt-2 max-w-md">WebXR で再構築された没入型ショッピング体験。</p>
+        </div>
+      </a>
+
+      <a href="#" class="group card-tilt rounded-3xl overflow-hidden relative aspect-[4/3] bg-mist-100">
+        <div class="absolute top-6 left-6 text-[10px] font-mono tracking-[0.3em] text-slate-500">CASE / 2025</div>
+        <div class="absolute right-0 top-0 bottom-0 w-2/3 holo-bg opacity-80 [clip-path:polygon(20%_0,100%_0,100%_100%,0_100%)]"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <div class="text-xs font-mono text-slate-500 mb-1">HEALTHCARE</div>
+          <h3 class="font-display text-3xl lg:text-4xl font-black text-slate-900 group-hover:translate-x-2 transition">Aurora Health</h3>
+          <p class="text-sm text-slate-600 mt-2 max-w-md">医療データ基盤と AI 診断アシスタントの設計・実装。</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== PROCESS / NUMBERED ============== -->
+<section class="relative py-32 px-6 lg:px-10 bg-white border-y border-lavender-100">
+  <div class="max-w-7xl mx-auto">
+    <div class="mb-16 reveal">
+      <div class="text-[10px] font-mono tracking-[0.4em] text-lavender-400 mb-3">// 04 — PROCESS</div>
+      <h2 class="font-display font-black text-5xl lg:text-7xl tracking-tight text-slate-900">
+        From idea<br>to <span class="holo-text">runtime</span>.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-px bg-lavender-100 rounded-3xl overflow-hidden reveal">
+      <div class="bg-white p-8 hover:bg-lavender-50 transition">
+        <div class="font-display text-[10px] font-bold tracking-[0.3em] text-lavender-400 mb-6">PHASE 01</div>
+        <div class="font-display text-5xl font-black text-slate-900 mb-4">D<span class="holo-text">/</span>R</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Discover & Research</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">ユーザー・市場・技術を深く掘り、問いを定義する。</p>
+      </div>
+      <div class="bg-white p-8 hover:bg-lavender-50 transition">
+        <div class="font-display text-[10px] font-bold tracking-[0.3em] text-lavender-400 mb-6">PHASE 02</div>
+        <div class="font-display text-5xl font-black text-slate-900 mb-4">D<span class="holo-text">/</span>P</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Design & Prototype</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">触れる試作で価値を検証し、解像度を上げる。</p>
+      </div>
+      <div class="bg-white p-8 hover:bg-lavender-50 transition">
+        <div class="font-display text-[10px] font-bold tracking-[0.3em] text-lavender-400 mb-6">PHASE 03</div>
+        <div class="font-display text-5xl font-black text-slate-900 mb-4">B<span class="holo-text">/</span>S</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Build & Ship</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">堅牢なアーキテクチャで開発・継続的にデプロイ。</p>
+      </div>
+      <div class="bg-white p-8 hover:bg-lavender-50 transition">
+        <div class="font-display text-[10px] font-bold tracking-[0.3em] text-lavender-400 mb-6">PHASE 04</div>
+        <div class="font-display text-5xl font-black text-slate-900 mb-4">M<span class="holo-text">/</span>O</div>
+        <h3 class="font-bold text-lg text-slate-900 mb-2">Measure & Optimize</h3>
+        <p class="text-sm text-slate-500 leading-relaxed">データで意思決定し、永続的に磨き続ける。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA ============== -->
+<section id="contact" class="relative py-32 px-6 lg:px-10 overflow-hidden">
+  <div class="orb w-[500px] h-[500px] bg-lavender-300 top-0 left-1/4"></div>
+  <div class="orb w-[400px] h-[400px] bg-mist-200 bottom-0 right-1/4" style="animation-delay:-5s"></div>
+
+  <div class="max-w-5xl mx-auto relative">
+    <div class="holo-border rounded-[2.5rem] p-1">
+      <div class="rounded-[2.3rem] bg-white p-10 lg:p-16 text-center relative overflow-hidden">
+        <div class="absolute inset-0 grid-bg opacity-50"></div>
+        <div class="relative">
+          <div class="text-[10px] font-mono tracking-[0.4em] text-lavender-400 mb-6">// 05 — START NOW</div>
+          <h2 class="font-display font-black text-5xl lg:text-7xl leading-[1] tracking-tight text-slate-900 mb-6">
+            Let's <span class="holo-text">refract</span><br>your idea.
+          </h2>
+          <p class="text-slate-600 max-w-xl mx-auto mb-10 leading-relaxed">
+            プロジェクトのご相談・お見積もりはお気軽に。<br>
+            通常 1 営業日以内にチームから返信いたします。
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="mailto:hello@prisma.tech" class="btn-holo rounded-2xl px-8 py-5 text-sm font-bold tracking-[0.18em]">
+              hello@prisma.tech →
+            </a>
+            <a href="#" class="rounded-2xl px-8 py-5 text-sm font-bold tracking-[0.18em] bg-slate-900 text-white hover:bg-slate-700 transition">
+              BOOK A CALL
+            </a>
+          </div>
+          <div class="mt-10 flex items-center justify-center gap-6 text-[10px] font-mono tracking-[0.3em] text-slate-400">
+            <span>TOKYO</span>
+            <span class="w-1 h-1 rounded-full bg-lavender-300"></span>
+            <span>SINGAPORE</span>
+            <span class="w-1 h-1 rounded-full bg-lavender-300"></span>
+            <span>BERLIN</span>
+            <span class="w-1 h-1 rounded-full bg-lavender-300"></span>
+            <span>SF</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer id="company" class="relative bg-slate-900 text-white pt-20 pb-10 px-6 lg:px-10 overflow-hidden">
+  <div class="absolute inset-0 opacity-10 holo-bg"></div>
+
+  <div class="max-w-7xl mx-auto relative">
+    <div class="grid lg:grid-cols-12 gap-10 mb-16">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-10 h-10 rounded-xl holo-bg flex items-center justify-center">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M3 12L12 3l9 9-9 9z" stroke-linejoin="round"/>
+              <path d="M12 3v18M3 12h18" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="font-display font-black text-2xl tracking-widest">PRISMA TECH</span>
+        </div>
+        <p class="text-white/60 leading-relaxed max-w-md mb-6">
+          光のスペクトルのように、テクノロジーを通じて世界を屈折させる。<br>
+          私たちは未来の輪郭を、コードでスケッチする。
+        </p>
+        <div class="barcode h-12 w-48 opacity-60"></div>
+        <div class="font-mono text-[10px] tracking-[0.3em] text-white/40 mt-2">06 07 2 0 23 09 10 1 55 95</div>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="text-[10px] font-mono tracking-[0.3em] text-lavender-300 mb-4">SERVICE</div>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="#" class="hover:text-white transition">AI Engineering</a></li>
+          <li><a href="#" class="hover:text-white transition">Cloud Native</a></li>
+          <li><a href="#" class="hover:text-white transition">Product Design</a></li>
+          <li><a href="#" class="hover:text-white transition">XR / Spatial</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-2">
+        <div class="text-[10px] font-mono tracking-[0.3em] text-lavender-300 mb-4">COMPANY</div>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="#" class="hover:text-white transition">About</a></li>
+          <li><a href="#" class="hover:text-white transition">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition">News</a></li>
+          <li><a href="#" class="hover:text-white transition">Press</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <div class="text-[10px] font-mono tracking-[0.3em] text-lavender-300 mb-4">NEWSLETTER</div>
+        <p class="text-sm text-white/60 mb-4">月 1 回、技術と未来のレポートをお届けします。</p>
+        <form class="flex">
+          <input type="email" placeholder="your@email.com" class="flex-1 bg-white/10 border border-white/20 rounded-l-lg px-4 py-3 text-sm placeholder:text-white/40 focus:outline-none focus:border-lavender-300">
+          <button class="btn-holo rounded-r-lg px-5 text-sm font-bold tracking-widest">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-xs font-mono text-white/40 tracking-widest">
+        © 2026 PRISMA TECH INC. — ALL RIGHTS RESERVED.
+      </div>
+      <div class="flex items-center gap-6 text-xs font-mono text-white/40 tracking-widest">
+        <a href="#" class="hover:text-white">PRIVACY</a>
+        <a href="#" class="hover:text-white">TERMS</a>
+        <a href="#" class="hover:text-white">SECURITY</a>
+        <span class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-lavender-300 animate-pulse"></span>
+          OPERATIONAL
+        </span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
